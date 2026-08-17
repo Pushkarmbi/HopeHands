@@ -1,0 +1,43 @@
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Our work</p>
+    <h1>Seven areas. One human purpose.</h1>
+    <p>We focus on practical needs that can help people move from an immediate challenge toward greater stability and hope.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Focus areas</p>
+      <h2>Where support takes shape</h2>
+      <p>Project details and photographs will be published only after they are verified and approved for sharing.</p>
+    </div>
+    <div class="work-list">
+      @for (area of workAreas; track area.title; let index = $index) {
+        <article class="work-row">
+          <span class="work-code">{{ area.icon }}</span>
+          <div><p class="work-index">0{{ index + 1 }}</p><h3>{{ area.title }}</h3></div>
+          <p>{{ area.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Responsible publishing</p>
+      <h2>Real work deserves accurate records.</h2>
+    </div>
+    <div>
+      <ul class="feature-list">
+        <li><span>Project highlights are maintained as reviewed static content in the current site.</span></li>
+        <li><span>Beneficiary images and personal details require appropriate consent.</span></li>
+        <li><span>Unverified totals, claims and dynamically calculated impact figures are not published.</span></li>
+        <li><span>A future backend can support structured project records without redesigning the public experience.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>

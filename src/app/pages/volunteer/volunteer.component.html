@@ -1,0 +1,48 @@
+<section class="page-hero volunteer-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Volunteer</p>
+    <h1>Give your time. Grow the hope.</h1>
+    <p>Volunteering is a chance to contribute your skills, learn from your community and turn good intentions into practical support.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container benefits-grid">
+    <div>
+      <p class="eyebrow">Why volunteer</p>
+      <h2>Your contribution can take many forms.</h2>
+      <p class="lead">Whether you can help on weekends, contribute remotely or support a specific initiative, there is room to participate responsibly.</p>
+    </div>
+    <div class="benefit-cards">
+      <article><span>01</span><h3>Use your strengths</h3><p>Bring practical skills, local knowledge or professional experience.</p></article>
+      <article><span>02</span><h3>Meet your community</h3><p>Work respectfully with people who care about the same purpose.</p></article>
+      <article><span>03</span><h3>Create thoughtful impact</h3><p>Support activities that are reviewed, coordinated and understood.</p></article>
+      <article><span>04</span><h3>Learn through service</h3><p>Build empathy, communication and a deeper awareness of local needs.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="volunteer-form-title">
+  <div class="container form-layout">
+    <div>
+      <p class="eyebrow">Join us</p>
+      <h2 id="volunteer-form-title">Tell us how you would like to help.</h2>
+      <p class="lead">This form prepares an email in your device’s email application. The website does not store your submission.</p>
+      <div class="notice"><strong>Please note:</strong> Sending the message expresses interest; volunteer placement depends on available activities, safety requirements and a manual conversation.</div>
+    </div>
+
+    <form class="form-card" (ngSubmit)="submit()" #volunteerForm="ngForm">
+      <div class="form-grid">
+        <div class="field"><label for="vol-name">Name</label><input id="vol-name" name="name" [(ngModel)]="form.name" required autocomplete="name"></div>
+        <div class="field"><label for="vol-mobile">Mobile</label><input id="vol-mobile" name="mobile" [(ngModel)]="form.mobile" required inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label for="vol-email">Email</label><input id="vol-email" name="email" type="email" [(ngModel)]="form.email" required autocomplete="email"></div>
+        <div class="field"><label for="vol-city">City</label><input id="vol-city" name="city" [(ngModel)]="form.city" required autocomplete="address-level2"></div>
+        <div class="field"><label for="vol-interest">Area of interest</label><select id="vol-interest" name="interest" [(ngModel)]="form.interest"><option>Education support</option><option>Food & basic needs</option><option>Medical support</option><option>Emergency help</option><option>Child welfare</option><option>Women support</option><option>Community development</option></select></div>
+        <div class="field"><label for="vol-availability">Availability</label><select id="vol-availability" name="availability" [(ngModel)]="form.availability"><option>Weekends</option><option>Weekdays</option><option>Evenings</option><option>Remote / flexible</option><option>Event-based</option></select></div>
+        <div class="field field-full"><label for="vol-message">Message</label><textarea id="vol-message" name="message" [(ngModel)]="form.message" placeholder="Tell us about your interests or skills"></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit" [disabled]="volunteerForm.invalid">Prepare volunteer email</button>
+      @if (submitted) { <p class="success-note" aria-live="polite">Your email app should open with the details. Please review and send the message to complete your enquiry.</p> }
+    </form>
+  </div>
+</section>

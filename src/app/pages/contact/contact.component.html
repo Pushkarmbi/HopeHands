@@ -1,0 +1,39 @@
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Contact</p>
+    <h1>Start a conversation.</h1>
+    <p>Ask a question, share a need or learn more about supporting HopeHands Foundation.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container contact-layout">
+    <div class="contact-copy">
+      <p class="eyebrow">Get in touch</p>
+      <h2>We would be glad to hear from you.</h2>
+      <p class="lead">The current website uses your device’s email application rather than storing enquiries in a database.</p>
+
+      @if (foundation.demoMode) {
+        <div class="notice"><strong>Setup reminder:</strong> These contact details are placeholders and must be replaced with verified official information before launch.</div>
+      }
+
+      <div class="contact-list">
+        <article><span>Email</span><a [href]="'mailto:' + foundation.email">{{ foundation.email }}</a></article>
+        <article><span>Phone</span><a [href]="'tel:' + foundation.phone">{{ foundation.phone }}</a></article>
+        <article><span>Address</span><p>{{ foundation.address }}</p></article>
+      </div>
+    </div>
+
+    <form class="form-card" (ngSubmit)="submit()" #contactForm="ngForm">
+      <div class="form-grid">
+        <div class="field"><label for="contact-name">Name</label><input id="contact-name" name="name" [(ngModel)]="form.name" required autocomplete="name"></div>
+        <div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" [(ngModel)]="form.email" required autocomplete="email"></div>
+        <div class="field"><label for="contact-mobile">Mobile</label><input id="contact-mobile" name="mobile" [(ngModel)]="form.mobile" inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" [(ngModel)]="form.subject" required></div>
+        <div class="field field-full"><label for="contact-message">Message</label><textarea id="contact-message" name="message" [(ngModel)]="form.message" required></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid">Prepare enquiry email</button>
+      @if (submitted) { <p class="success-note" aria-live="polite">Your email app should open with the enquiry. Review the details and send it to complete your message.</p> }
+    </form>
+  </div>
+</section>

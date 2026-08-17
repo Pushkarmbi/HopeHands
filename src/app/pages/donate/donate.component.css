@@ -1,0 +1,267 @@
+.donate-hero {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(105, 194, 142, 0.32), transparent 30%),
+    linear-gradient(135deg, #032238, var(--blue-800));
+}
+
+.donation-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.donation-panel,
+.verification-card {
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.demo-notice {
+  margin-bottom: 2rem;
+}
+
+.amount-block h2,
+.payment-block h2,
+.verification-card h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+
+.amount-chip {
+  min-height: 52px;
+  border: 1px solid #cbd9e2;
+  border-radius: 12px;
+  color: var(--blue-900);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.amount-chip:hover,
+.amount-chip.selected {
+  color: #fff;
+  background: var(--blue-900);
+  border-color: var(--blue-900);
+}
+
+.custom-field {
+  max-width: 300px;
+  margin-top: 1rem;
+}
+
+.currency-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd9e2;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.currency-input span {
+  padding-left: 0.9rem;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.currency-input input {
+  border: 0;
+}
+
+.payment-block {
+  margin-top: 3.2rem;
+}
+
+.payment-card {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+
+.qr-wrap {
+  position: relative;
+  overflow: hidden;
+  padding: 0.7rem;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.qr-wrap img {
+  width: 100%;
+}
+
+.demo-stamp {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  color: #5a400d;
+  background: rgba(255, 242, 209, 0.94);
+  font-size: 0.72rem;
+  font-weight: 900;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+.upi-details {
+  display: grid;
+  justify-items: start;
+}
+
+.small-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.upi-details > strong {
+  margin: 0.25rem 0 0.65rem;
+  overflow-wrap: anywhere;
+  color: var(--blue-900);
+  font-size: 1.15rem;
+}
+
+.copy-button {
+  padding: 0;
+  border: 0;
+  color: var(--green-700);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.copy-status {
+  min-height: 1.3rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.upi-link {
+  margin-top: 0.5rem;
+}
+
+.upi-link:disabled,
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.verification-card {
+  position: sticky;
+  top: 118px;
+  color: #fff;
+  background: var(--blue-950);
+}
+
+.manual-badge {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  color: #bceacc;
+  background: rgba(105, 194, 142, 0.14);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.verification-card ol {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.verification-card li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 0.75rem;
+}
+
+.verification-card li span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--blue-950);
+  background: #8bd6ad;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.verification-card li p {
+  margin: 0;
+  color: #c5d7e2;
+}
+
+.verification-card .notice {
+  margin-top: 1.7rem;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.submit-button {
+  margin-top: 1.3rem;
+}
+
+.success-note {
+  margin: 1rem 0 0;
+}
+
+code {
+  font-size: 0.82em;
+}
+
+@media (max-width: 900px) {
+  .donation-layout,
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .verification-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .amount-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .payment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-wrap {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .upi-details {
+    justify-items: stretch;
+    text-align: center;
+  }
+}

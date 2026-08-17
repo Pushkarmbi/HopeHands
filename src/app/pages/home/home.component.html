@@ -1,0 +1,126 @@
+<section class="home-hero" aria-labelledby="home-title">
+  <img class="hero-image" src="images/hopehands-hero.webp" alt="Volunteers and children sharing books at a community learning table">
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="container hero-content">
+    <p class="hero-kicker"><span></span> Together, we can turn hope into help</p>
+    <h1 id="home-title">Your help.<br><em>Their hope.</em><br>Our responsibility.</h1>
+    <p class="hero-lead">HopeHands Foundation connects caring people with verified needs—turning compassion into responsible, transparent action.</p>
+    <div class="button-row">
+      <a class="btn btn-primary" routerLink="/donate">Donate via UPI <span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" routerLink="/volunteer">Become a volunteer</a>
+    </div>
+    <div class="trust-row" aria-label="Our commitments">
+      <span><b>✓</b> Needs reviewed</span>
+      <span><b>✓</b> Manual verification</span>
+      <span><b>✓</b> Privacy respected</span>
+    </div>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <div class="container intro-grid">
+    <p class="eyebrow">Who we are</p>
+    <h2>Small acts, handled with care, can change a life.</h2>
+    <p>We bring people together around education, health, emergency relief and community wellbeing—always with dignity, verification and responsible follow-through.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">What we do</p>
+      <h2 id="work-title">Support where it matters most</h2>
+      <p>Our work is organized around clear areas of need so every initiative can be understood, reviewed and reported responsibly.</p>
+    </div>
+
+    <div class="card-grid work-grid">
+      @for (area of workAreas; track area.title) {
+        <article class="card work-card">
+          <span class="work-number" aria-hidden="true">{{ area.icon }}</span>
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.description }}</p>
+        </article>
+      }
+    </div>
+
+    <a class="text-link view-all" routerLink="/our-work">Explore all focus areas <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="trust-title">
+  <div class="container split">
+    <div class="trust-visual" aria-hidden="true">
+      <div class="trust-ring trust-ring-one"></div>
+      <div class="trust-ring trust-ring-two"></div>
+      <div class="trust-heart">♥</div>
+      <div class="trust-chip chip-one"><strong>Verify</strong><span>before support</span></div>
+      <div class="trust-chip chip-two"><strong>Record</strong><span>with care</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">Built on trust</p>
+      <h2 id="trust-title">Transparency is part of the work—not an afterthought.</h2>
+      <p class="lead">We do not publish unverified totals or treat a submitted transaction ID as proof of payment. Every donation detail is acknowledged and reviewed manually.</p>
+      <ul class="feature-list">
+        <li><span><strong>Verified information.</strong> We publish only figures and stories that have been checked.</span></li>
+        <li><span><strong>Consent first.</strong> Personal stories and photographs are shared only with appropriate permission.</span></li>
+        <li><span><strong>Clear limitations.</strong> The current website has no database, automatic receipts or payment verification.</span></li>
+      </ul>
+      <a class="btn btn-outline" routerLink="/transparency">How transparency works</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-blue" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Our process</p>
+      <h2 id="steps-title">From a genuine need to responsible support</h2>
+      <p>A simple process helps us act with compassion while protecting the people, donors and communities involved.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="step__number">01</span><h3>Identify</h3><p>Listen carefully and understand the need.</p></article>
+      <article class="step"><span class="step__number">02</span><h3>Verify & evaluate</h3><p>Review available information and urgency.</p></article>
+      <article class="step"><span class="step__number">03</span><h3>Support</h3><p>Coordinate thoughtful, practical assistance.</p></article>
+      <article class="step"><span class="step__number">04</span><h3>Record & report</h3><p>Maintain clear records and share verified updates.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="stories-title">
+  <div class="container">
+    <div class="stories-head">
+      <div class="section-heading">
+        <p class="eyebrow">Stories of hope</p>
+        <h2 id="stories-title">Impact should be shared with dignity</h2>
+        <p>Verified stories will be added with appropriate consent. Until then, this space explains our commitment without inventing beneficiary claims.</p>
+      </div>
+      <a class="text-link" routerLink="/stories">View story policy <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="story-preview">
+      <div class="story-quote">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>Every story belongs first to the person who lived it. We share only what is verified, respectful and freely consented to.</blockquote>
+        <p>HopeHands storytelling commitment</p>
+      </div>
+      <div class="story-principles">
+        <span>01</span><p>Consent before publication</p>
+        <span>02</span><p>No public exposure of private donation details</p>
+        <span>03</span><p>Updates based on verified information</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container cta-band">
+    <div>
+      <p class="eyebrow">Make a difference today</p>
+      <h2>Hope grows when people act together.</h2>
+      <p>Give through UPI or contribute your time as a volunteer.</p>
+    </div>
+    <div class="button-row">
+      <a class="btn btn-primary" routerLink="/donate">Donate now</a>
+      <a class="btn btn-secondary" routerLink="/volunteer">Join as a volunteer</a>
+    </div>
+  </div>
+</section>

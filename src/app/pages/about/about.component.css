@@ -1,0 +1,84 @@
+.purpose-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.purpose-card {
+  min-height: 350px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-xl);
+}
+
+.purpose-card span {
+  display: inline-block;
+  margin-bottom: 5rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.purpose-card h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+}
+
+.mission {
+  color: #fff;
+  background: var(--blue-900);
+}
+
+.mission span {
+  color: #8bd6ad;
+}
+
+.vision {
+  color: var(--blue-950);
+  background: var(--green-100);
+}
+
+.vision span {
+  color: var(--green-700);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.values-grid article {
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--line);
+}
+
+.values-grid span {
+  color: var(--green-700);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.values-grid h3 {
+  margin: 1.2rem 0 0.6rem;
+}
+
+.values-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .purpose-grid,
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .purpose-card {
+    min-height: auto;
+  }
+
+  .purpose-card span {
+    margin-bottom: 2.5rem;
+  }
+}

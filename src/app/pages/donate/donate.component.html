@@ -1,0 +1,129 @@
+<section class="page-hero donate-hero">
+  <div class="container page-hero__inner">
+    <p class="eyebrow">Donate via UPI</p>
+    <h1>Make a difference today.</h1>
+    <p>Choose an amount, pay through your UPI app, then share the transaction details for manual verification.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container donation-layout">
+    <div class="donation-panel">
+      @if (foundation.demoMode) {
+        <div class="notice demo-notice">
+          <strong>Demo payment details.</strong> The UPI ID and contact information shown here are placeholders. Replace them in <code>foundation.config.ts</code> before accepting donations.
+        </div>
+      }
+
+      <div class="amount-block">
+        <p class="eyebrow">Step 1</p>
+        <h2>Select an amount</h2>
+        <div class="amount-grid" aria-label="Suggested donation amounts">
+          @for (amount of amounts; track amount) {
+            <button class="amount-chip" type="button" [class.selected]="selectedAmount === amount" (click)="selectAmount(amount)">₹{{ amount.toLocaleString('en-IN') }}</button>
+          }
+        </div>
+        <div class="field custom-field">
+          <label for="custom-amount">Or enter a custom amount</label>
+          <div class="currency-input"><span>₹</span><input id="custom-amount" type="number" min="1" inputmode="numeric" placeholder="Custom amount" [ngModel]="customAmount" (ngModelChange)="setCustomAmount($event)"></div>
+        </div>
+      </div>
+
+      <div class="payment-block">
+        <p class="eyebrow">Step 2</p>
+        <h2>Pay with your UPI app</h2>
+        <div class="payment-card">
+          <div class="qr-wrap">
+            @if (qrCodeUrl) {
+              <img [src]="qrCodeUrl" alt="UPI payment QR code">
+            }
+            @if (foundation.demoMode) {
+              <span class="demo-stamp">Demo QR</span>
+            }
+          </div>
+          <div class="upi-details">
+            <span class="small-label">UPI ID</span>
+            <strong>{{ foundation.upiId }}</strong>
+            <button class="copy-button" type="button" (click)="copyUpiId()">Copy UPI ID</button>
+            <span class="copy-status" aria-live="polite">{{ copyStatus }}</span>
+            <p>Amount: <b>₹{{ form.amount || '—' }}</b></p>
+            @if (!foundation.demoMode) {
+              <a class="btn btn-primary upi-link" [href]="'upi://pay?pa=' + foundation.upiId + '&pn=' + foundation.name + '&am=' + form.amount + '&cu=INR'">Open UPI app</a>
+            } @else {
+              <button class="btn btn-primary upi-link" type="button" disabled>Configure UPI to enable payment</button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="verification-card" aria-labelledby="verification-title">
+      <span class="manual-badge">Manual verification</span>
+      <h2 id="verification-title">What happens after payment?</h2>
+      <ol>
+        <li><span>1</span><p>Complete payment in your UPI application.</p></li>
+        <li><span>2</span><p>Keep the UTR or transaction ID from your payment confirmation.</p></li>
+        <li><span>3</span><p>Share the details using the form below.</p></li>
+        <li><span>4</span><p>Our team reviews the information manually.</p></li>
+      </ol>
+      <div class="notice"><strong>Important:</strong> Submitting a UTR or screenshot is not automatic proof of successful payment. This website cannot verify payment by itself.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="details-title">
+  <div class="container details-layout">
+    <div>
+      <p class="eyebrow">Step 3</p>
+      <h2 id="details-title">Share donation details</h2>
+      <p class="lead">The form opens your email app with the entered information. Nothing is stored in a website database.</p>
+      <ul class="feature-list">
+        <li><span>Your information is prepared only for your chosen email client.</span></li>
+        <li><span>If you select a screenshot, attach it manually when the email opens.</span></li>
+        <li><span>Do not share payment PINs, OTPs or banking passwords.</span></li>
+      </ul>
+    </div>
+
+    <form class="form-card" (ngSubmit)="submitDetails()" #donationForm="ngForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="donor-name">Name</label>
+          <input id="donor-name" name="name" [(ngModel)]="form.name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="donation-amount">Amount paid (₹)</label>
+          <input id="donation-amount" name="amount" [(ngModel)]="form.amount" required inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="utr">UTR / transaction ID</label>
+          <input id="utr" name="utr" [(ngModel)]="form.utr" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="payment-date">Payment date</label>
+          <input id="payment-date" name="date" type="date" [(ngModel)]="form.date" required>
+        </div>
+        <div class="field field-full">
+          <label for="purpose">Purpose</label>
+          <select id="purpose" name="purpose" [(ngModel)]="form.purpose">
+            <option>General support</option>
+            <option>Education support</option>
+            <option>Food & basic needs</option>
+            <option>Medical support</option>
+            <option>Emergency help</option>
+            <option>Child & women support</option>
+            <option>Community development</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="payment-screenshot">Optional payment screenshot</label>
+          <input id="payment-screenshot" type="file" accept="image/*" (change)="onScreenshot($event)">
+          <small>The file remains on your device. Attach it manually to the email after submission.</small>
+        </div>
+      </div>
+      <button class="btn btn-primary submit-button" type="submit" [disabled]="donationForm.invalid">Prepare verification email</button>
+      @if (acknowledgement) {
+        <p class="success-note" aria-live="polite">{{ acknowledgement }}</p>
+      }
+    </form>
+  </div>
+</section>

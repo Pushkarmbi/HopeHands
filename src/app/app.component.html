@@ -1,0 +1,90 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+@if (foundation.demoMode) {
+  <div class="demo-bar" role="status">
+    <span><strong>Setup mode:</strong> official UPI and contact details must be added before launch.</span>
+  </div>
+}
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="HopeHands Foundation home">
+      <span class="brand-mark" aria-hidden="true"><span>♥</span></span>
+      <span class="brand-copy">
+        <strong>HopeHands</strong>
+        <small>Foundation</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="primary-navigation"
+    >
+      <span class="sr-only">Toggle navigation</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-navigation" class="main-nav" [class.open]="menuOpen" aria-label="Primary navigation">
+      <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a class="nav-link" routerLink="/our-work" routerLinkActive="active" (click)="closeMenu()">Our Work</a>
+      <a class="nav-link" routerLink="/stories" routerLinkActive="active" (click)="closeMenu()">Stories</a>
+      <a class="nav-link" routerLink="/transparency" routerLinkActive="active" (click)="closeMenu()">Transparency</a>
+      <a class="nav-link" routerLink="/volunteer" routerLinkActive="active" (click)="closeMenu()">Volunteer</a>
+      <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a class="btn btn-primary nav-donate" routerLink="/donate" (click)="closeMenu()">Donate now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-light" routerLink="/" aria-label="HopeHands Foundation home">
+        <span class="brand-mark" aria-hidden="true"><span>♥</span></span>
+        <span class="brand-copy"><strong>HopeHands</strong><small>Foundation</small></span>
+      </a>
+      <p class="footer-tagline">{{ foundation.tagline }}</p>
+      <p class="footer-note">A frontend-only awareness and giving experience. Donations are verified manually.</p>
+    </div>
+
+    <div>
+      <h2>Explore</h2>
+      <div class="footer-links">
+        <a routerLink="/about">About us</a>
+        <a routerLink="/our-work">Our work</a>
+        <a routerLink="/stories">Stories of hope</a>
+        <a routerLink="/transparency">Transparency</a>
+      </div>
+    </div>
+
+    <div>
+      <h2>Take action</h2>
+      <div class="footer-links">
+        <a routerLink="/donate">Donate</a>
+        <a routerLink="/volunteer">Volunteer</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+    </div>
+
+    <div>
+      <h2>Contact</h2>
+      <div class="footer-links">
+        <a [href]="'mailto:' + foundation.email">{{ foundation.email }}</a>
+        <a [href]="'tel:' + foundation.phone">{{ foundation.phone }}</a>
+        <span>{{ foundation.address }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 HopeHands Foundation</span>
+    <span><a routerLink="/privacy">Privacy Policy</a> · <a routerLink="/terms">Terms & Conditions</a></span>
+  </div>
+</footer>
